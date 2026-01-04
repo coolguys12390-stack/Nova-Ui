@@ -12,7 +12,7 @@ Modern, clean, Orion-inspired UI Library for Roblox exploits (2026)
 ## Loading / Booting the library
 
 ```lua
-local NovaLib = loadstring(game:HttpGet("https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/source.lua"))()
+local NovaLib = loadstring(game:HttpGet('https://raw.githubusercontent.com/coolguys12390-stack/Nova-Ui-Setup/refs/heads/main/Nova'))()
 ```
 
 
@@ -48,5 +48,80 @@ MainTab:AddSection({Name = "Combat"})
 ## Create a Togle
 
 ```lua
-MainTab:AddSection({Name = "Combat"})
+MainTab:AddToggle({
+    Name = "Infinite Jump",
+    Default = false,
+    Flag = "InfJump",
+    Save = true,
+    Callback = function(v) print("InfJump:", v) end
+})
+```
+
+
+
+## Create a Slider
+
+```lua
+MainTab:AddSlider({
+    Name = "WalkSpeed",
+    Min = 16,
+    Max = 300,
+    Default = 16,
+    Increment = 1,
+    Flag = "WalkSpeed",
+    Save = true,
+    Callback = function(v)
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = v
+    end
+})
+
+```
+
+
+
+## Create a Dropdown
+
+```lua
+MainTab:AddDropdown({
+    Name = "Select Team",
+    Options = {"Red", "Blue", "Auto"},
+    Default = "Auto",
+    Flag = "TeamChoice"
+})
+```
+
+
+
+## Create a Keybind
+
+```lua
+MainTab:AddKeybind({
+    Name = "Toggle GUI",
+    Default = Enum.KeyCode.RightControl
+})
+```
+
+
+
+## Create a Button
+
+```lua
+MainTab:AddButton({
+    Name = "Instant Win",
+    Callback = function()
+        OrionLib:MakeNotification({
+            Name = "Success",
+            Content = "You won the game!",
+            Time = 5
+        })
+    end
+})
+```
+
+
+
+## Create a Text Label
+
+```lua
+MainTab:AddLabel("Made with Nova UI • 2026")
 ```
